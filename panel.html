@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Batch Generator</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#60a5fa"/>
+        </linearGradient></defs>
+        <rect width="28" height="28" rx="8" fill="url(#lg)"/>
+        <path d="M8 20L14 8L20 20M11 16h6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="ext-name">Gemini Batch Gen</div>
+        <div class="ext-sub">Batch Image Automation</div>
+      </div>
+    </div>
+    <a class="open-btn" id="openTabBtn" href="https://gemini.google.com/gem/d616276c95aa/cbaa3a44fee4e718" target="_blank">Open ↗</a>
+  </div>
+
+  <!-- PLATFORM SELECTOR -->
+  <div class="platform-tabs">
+    <button class="ptab active" id="ptabGemini" data-platform="gemini">
+      <span>✦</span> Gemini
+    </button>
+    <button class="ptab" id="ptabChatGPT" data-platform="chatgpt">
+      <span>⚡</span> ChatGPT
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT (single scroll) -->
+  <div class="main">
+
+    <!-- GEM MODE TOGGLE (Gemini only) -->
+    <div id="geminiBlock">
+      <div class="gem-toggle-row">
+        <div class="gem-info">
+          <span class="gem-dot"></span>
+          <span>Nova Gem Mode</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="gemMode" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div id="gemModeHint" class="gem-hint">
+        ✓ Gem already has style &amp; background — only prompt text will be sent
+      </div>
+    </div>
+
+    <!-- CHATGPT INFO (ChatGPT only) -->
+    <div id="chatgptBlock" style="display:none">
+      <div class="chatgpt-info">
+        <span>⚡</span>
+        <div>
+          <div class="chatgpt-info-title">ChatGPT Image Generation</div>
+          <div class="chatgpt-info-sub">"generate" is auto-added to every prompt &bull; Transparent BG supported</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOBAL INSTRUCTIONS -->
+    <div class="section">
+      <div class="section-title">🌐 Global Instructions <span class="muted-tag">added to every prompt</span></div>
+      <textarea id="globalInstructions" rows="2" placeholder="e.g. keep Nova's character consistent, no shadow..."></textarea>
+    </div>
+
+    <!-- PROMPTS -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">📝 Prompts <span class="muted-tag">blank line = new prompt</span></span>
+        <label class="tag-btn" id="importLabel">
+          ↑ Import .txt
+          <input type="file" id="promptFile" accept=".txt" hidden />
+        </label>
+      </div>
+      <textarea id="promptsInput" rows="6" placeholder="Nova flipping a packet&#10;&#10;Nova — proud pose, hands on hips&#10;big smile, looking at salad bowl&#10;&#10;Nova running in a park"></textarea>
+      <div class="prompt-stats">
+        <span id="promptCount">0 prompts</span>
+        <button class="link-btn red" id="btnClearPrompts">Clear</button>
+      </div>
+    </div>
+
+
+    <!-- QUICK SETTINGS -->
+    <div class="section">
+      <div class="section-title">⚙️ Settings</div>
+      <div class="row2">
+        <div class="form-col">
+          <label class="lbl">Delay (seconds)</label>
+          <input type="number" id="delayInput" value="5" min="5" max="120" />
+        </div>
+        <div class="form-col">
+          <label class="lbl">File Prefix</label>
+          <input type="text" id="filePrefix" value="nova_" placeholder="nova_" />
+        </div>
+      </div>
+
+      <!-- Only shown when Gem Mode is OFF -->
+      <div id="extraSettings" style="display:none">
+        <div class="row2" style="margin-top:8px">
+          <div class="form-col">
+            <label class="lbl">Background</label>
+            <select id="bgOption">
+              <option value="transparent">Transparent PNG</option>
+              <option value="white">White</option>
+              <option value="original">Original</option>
+            </select>
+          </div>
+          <div class="form-col">
+            <label class="lbl">Aspect Ratio</label>
+            <select id="aspectRatio">
+              <option value="16:9">16:9 Landscape</option>
+              <option value="9:16">9:16 Portrait</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="none">Default</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <div class="form-col">
+            <label class="lbl">Style</label>
+            <input type="text" id="styleInput" placeholder="flat cartoon, clean lines..." />
+          </div>
+          <div class="form-col">
+            <label class="lbl">Character Name</label>
+            <input type="text" id="charName" placeholder='e.g. Nova' />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="controls">
+      <button id="btnStart" class="btn btn-start">▶ Start Auto</button>
+      <button id="btnPause" class="btn btn-pause" disabled>⏸</button>
+      <button id="btnResume" class="btn btn-resume" disabled>▶</button>
+      <button id="btnStop" class="btn btn-stop" disabled>⏹</button>
+    </div>
+
+
+    <button id="btnViewPrompts" class="btn-compose">
+      � View Prompts
+    </button>
+
+    <!-- STATUS & PROGRESS -->
+    <div class="status-row">
+      <span id="statusText" class="status-ready">● Ready</span>
+      <span id="progressText">0 / 0</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- COMPOSED PROMPTS (manual mode output) -->
+    <div id="composedSection" style="display:none">
+      <div class="section-header" style="margin-bottom:6px">
+        <span class="section-title">📋 Queue Prompts</span>
+      </div>
+      <div class="composed-tip">� Click <b>Add to Queue</b> to regenerate a prompt at the end of the batch</div>
+      <div id="composedList"></div>
+    </div>
+
+  </div>
+
+  <script src="panel.js"></script>
+</body>
+</html>
